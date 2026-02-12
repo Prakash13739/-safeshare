@@ -3,7 +3,6 @@ package com.safeshare.service;
 import com.safeshare.model.FileEntity;
 import com.safeshare.repository.FileRepository;
 import com.safeshare.util.EncryptionUtil;
-import lombok.RequiredArgsConstructor;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -13,11 +12,15 @@ import java.time.LocalDateTime;
 import java.util.Random;
 
 @Service
-@RequiredArgsConstructor
 public class FileService {
 
     private final FileRepository fileRepository;
     private final EmailService emailService;
+
+    public FileService(FileRepository fileRepository, EmailService emailService) {
+        this.fileRepository = fileRepository;
+        this.emailService = emailService;
+    }
 
     @Scheduled(cron = "0 0 * * * *")
     @Transactional
@@ -49,7 +52,8 @@ public class FileService {
 
         // Log whatsapp simulation
         if (whatsapp != null && !whatsapp.trim().isEmpty()) {
-            System.out.println("WHATSAPP SIMULATION: Code " + code + " for file " + originalFilename + " sent to " + whatsapp);
+            System.out.println(
+                    "WHATSAPP SIMULATION: Code " + code + " for file " + originalFilename + " sent to " + whatsapp);
         }
 
         // Log phone (SMS simulation)

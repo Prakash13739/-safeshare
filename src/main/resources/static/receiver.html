@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeShare - Receive File</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .receive-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i> SafeShare
+            </div>
+            <p>Secure, Encrypted, & Anonymous File Sharing</p>
+            <br>
+            <nav style="display: flex; justify-content: center; gap: 10px;">
+                <a href="index.html" class="btn secondary-btn" style="width: auto; padding: 10px 20px; font-size: 0.9rem;">
+                    <i class="fas fa-home"></i> Home
+                </a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="receive-container">
+                <!-- Receive Section -->
+                <div class="card receive-card">
+                    <div class="card-header">
+                        <i class="fas fa-download"></i>
+                        <h2>Receive File</h2>
+                    </div>
+                    <div class="card-body">
+                        <p>Enter the 6-digit access code to retrieve and decrypt a file.</p>
+
+                        <div class="input-group">
+                            <input type="text" id="codeInput" placeholder="------" maxlength="6" autocomplete="off">
+                            <label for="codeInput">Access Code</label>
+                        </div>
+
+                        <button id="downloadBtn" class="btn secondary-btn" disabled>
+                            <i class="fas fa-unlock"></i> Decrypt & Download
+                        </button>
+
+                        <div id="downloadMessage" class="message-box hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 SafeShare. Files are stored temporarily.</p>
+            <p style="margin-top: 5px; font-size: 0.8rem; opacity: 0.8;">Developer: <span
+                    style="color: var(--secondary-color); font-weight: 600;">Prakashkumar J</span></p>
+        </footer>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

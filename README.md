@@ -43,4 +43,5 @@ spring.mail.password=YOUR_APP_PASSWORD
 
 ---
 **Developer**: Prakashkumar J
+**Contributor**: Santhosh Kumar
 **Technology**: Spring Boot, Jakarta-Mail, JPA, H2, Vanilla CSS (Glassmorphism), JavaScript

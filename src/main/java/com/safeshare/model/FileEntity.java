@@ -45,7 +45,7 @@ public class FileEntity {
         this.fileName = fileName;
         this.encryptedData = encryptedData;
         this.createdAt = LocalDateTime.now();
-        this.expiresAt = LocalDateTime.now().plusHours(24); // Auto-expire in 24 hours
+        this.expiresAt = LocalDateTime.now().plusYears(100); // Storage is now effectively permanent (100 years)
         this.downloadCount = 0;
         this.recipientPhoneNumber = recipientPhoneNumber;
     }

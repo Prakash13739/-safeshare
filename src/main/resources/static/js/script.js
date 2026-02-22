@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Drag and Drop Logic (Only if dropZone exists) ---
     if (dropZone && fileInput) {
-        dropZone.addEventListener('click', () => fileInput.click());
+        // Removed manual click trigger for better responsiveness (now handled by CSS overlay)
 
         dropZone.addEventListener('dragover', (e) => {
             e.preventDefault();

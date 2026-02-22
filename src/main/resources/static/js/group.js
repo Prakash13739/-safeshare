@@ -14,8 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let selectedFile = null;
 
-    // --- Drag and Drop ---
-    dropZone.addEventListener('click', () => fileInput.click());
+    // --- Drag and Drop (Click handled by CSS overlay for better performance) ---
 
     dropZone.addEventListener('dragover', (e) => {
         e.preventDefault();

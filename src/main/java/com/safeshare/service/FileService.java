@@ -40,28 +40,34 @@ public class FileService {
     }
 
     // =========================================================================
-    // AUTOMATIC FILE EXPIRY SCHEDULER
+    // AUTOMATIC FILE EXPIRY SCHEDULER (DISABLED FOR PERMANENT STORAGE)
     // =========================================================================
 
     /**
-     * Runs every hour and permanently deletes all expired files from the database.
+     * DISALBED: Runs every hour and permanently deletes all expired files from the
+     * database.
      * Files are automatically expired after {@link #EXPIRY_HOURS} hours of upload.
      *
      * Cron: "0 0 * * * *" = top of every hour.
      */
-    @Scheduled(cron = "0 0 * * * *")
-    @Transactional
-    public void cleanupExpiredFiles() {
-        LocalDateTime now = LocalDateTime.now();
-        long count = fileRepository.countByExpiresAtBefore(now);
-        if (count > 0) {
-            System.out.println("[EXPIRY CLEANUP] Deleting " + count + " expired file(s) from database at " + now);
-            fileRepository.deleteByExpiresAtBefore(now);
-            System.out.println("[EXPIRY CLEANUP] Done. " + count + " file(s) permanently deleted.");
-        } else {
-            System.out.println("[EXPIRY CLEANUP] No expired files found at " + now);
-        }
-    }
+    /*
+     * @Scheduled(cron = "0 0 * * * *")
+     * 
+     * @Transactional
+     * public void cleanupExpiredFiles() {
+     * LocalDateTime now = LocalDateTime.now();
+     * long count = fileRepository.countByExpiresAtBefore(now);
+     * if (count > 0) {
+     * System.out.println("[EXPIRY CLEANUP] Deleting " + count +
+     * " expired file(s) from database at " + now);
+     * fileRepository.deleteByExpiresAtBefore(now);
+     * System.out.println("[EXPIRY CLEANUP] Done. " + count +
+     * " file(s) permanently deleted.");
+     * } else {
+     * System.out.println("[EXPIRY CLEANUP] No expired files found at " + now);
+     * }
+     * }
+     */
 
     // =========================================================================
     // SINGLE FILE UPLOAD (with AES-256-GCM encryption)
@@ -174,13 +180,15 @@ public class FileService {
         FileEntity fileEntity = fileRepository.findByCode(code)
                 .orElseThrow(() -> new IllegalArgumentException("Invalid code or file not found."));
 
-        // --- Expiry check ---
-        if (fileEntity.isExpired()) {
-            // Delete immediately so it's cleaned up right away
-            fileRepository.delete(fileEntity);
-            throw new IllegalArgumentException(
-                    "This file has expired and has been permanently deleted from the server.");
-        }
+        // --- Expiry check (DISABLED FOR PERMANENT STORAGE) ---
+        /*
+         * if (fileEntity.isExpired()) {
+         * // Delete immediately so it's cleaned up right away
+         * fileRepository.delete(fileEntity);
+         * throw new IllegalArgumentException(
+         * "This file has expired and has been permanently deleted from the server.");
+         * }
+         */
 
         // --- AES-256-GCM Decryption ---
         System.out.println("[DECRYPTION] Decrypting file: " + fileEntity.getFileName() + " (code=" + code + ")");

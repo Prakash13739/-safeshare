@@ -31,3 +31,6 @@ target/
 ### Data ###
 data/
 *.db
+
+### Tools (local Maven, large binaries) ###
+tools/

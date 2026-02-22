@@ -5,6 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SafeShare - Sender Dashboard</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts: Outfit -->
@@ -13,90 +15,116 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/style.css">
     <style>
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-color);
+        }
+
         .send-container {
             max-width: 800px;
+            width: 100%;
             margin: 0 auto;
+        }
+
+        a {
+            text-decoration: none;
         }
     </style>
 </head>
 
 <body>
-    <div class="app-container">
-        <header>
-            <div class="logo">
+    <div class="container app-container">
+        <header class="text-center mb-5">
+            <div class="logo mt-5">
                 <i class="fas fa-shield-alt"></i> SafeShare
             </div>
             <p>Sender Dashboard</p>
             <br>
-            <nav style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
-                <a href="/logout" class="btn secondary-btn"
-                    style="display:inline-block; width:auto; padding: 10px 20px; font-size:0.9rem;">
-                    <i class="fas fa-sign-out-alt"></i> Logout
+            <nav class="d-flex justify-content-center gap-3 flex-wrap align-items-center">
+                <a href="index.html" class="btn btn-outline-light px-4 w-auto rounded-pill"
+                    style="font-size: 0.9rem; border: 1px solid rgba(255,255,255,0.2);">
+                    <i class="fas fa-arrow-left me-2"></i> Back to Home
                 </a>
-                <a href="group.html" class="btn primary-btn"
-                    style="display:inline-block; width:auto; padding: 10px 20px; font-size:0.9rem;">
-                    <i class="fas fa-users"></i> Group Share
+                <a href="group.html" class="btn primary-btn px-4 w-auto rounded-pill pulse" style="font-size: 0.9rem;">
+                    <i class="fas fa-users me-2"></i> Group Share
+                </a>
+                <a href="/logout" class="btn secondary-btn px-4 w-auto rounded-pill" style="font-size: 0.9rem;">
+                    <i class="fas fa-sign-out-alt me-2"></i> Logout
                 </a>
             </nav>
         </header>
 
         <main>
-            <div class="send-container">
+            <div class="row justify-content-center w-100">
                 <!-- Send Section -->
-                <div class="card send-card">
-                    <div class="card-header">
-                        <i class="fas fa-paper-plane"></i>
-                        <h2>Send File</h2>
-                    </div>
-                    <div class="card-body">
-                        <p>Upload a file and send the access code via email.</p>
-
-                        <div class="drop-zone" id="drop-zone">
-                            <span class="drop-zone__prompt">Drag & Drop file here or <br><b>Click to Upload</b></span>
-                            <input type="file" name="file" class="drop-zone__input" id="fileInput">
+                <div class="col-md-10 col-lg-8">
+                    <div class="card send-card">
+                        <div class="card-header text-center">
+                            <i class="fas fa-paper-plane"></i>
+                            <h2 class="mt-2">Send File</h2>
                         </div>
-                        <div id="file-info" class="hidden">
-                            <span id="file-name"></span>
-                            <i class="fas fa-times-circle" id="clearFile"></i>
-                        </div>
+                        <div class="card-body">
+                            <p class="text-center text-muted-custom mb-4">Upload a file and send the access code via
+                                email.
+                            </p>
 
-                        <div class="input-group" style="text-align: left; margin-top: 20px;">
-                            <label for="emailInput"
-                                style="position: static; color: var(--text-color); margin-bottom: 5px; display: block;">
-                                <i class="fas fa-envelope"></i> Recipient Email (Optional):
-                            </label>
-                            <input type="email" id="emailInput" placeholder="recipient@example.com"
-                                style="padding: 12px; font-size: 1rem; letter-spacing: 1px; width: 100%;">
-                        </div>
-
-                        <div class="input-group" style="text-align: left; margin-top: 20px;">
-                            <label for="whatsappInput"
-                                style="position: static; color: var(--text-color); margin-bottom: 5px; display: block;">
-                                <i class="fab fa-whatsapp"></i> WhatsApp Number (Optional):
-                            </label>
-                            <input type="tel" id="whatsappInput" placeholder="+1234567890"
-                                style="padding: 12px; font-size: 1rem; letter-spacing: 1px; width: 100%;">
-                        </div>
-
-                        <button id="uploadBtn" class="btn primary-btn" disabled>
-                            <i class="fas fa-upload"></i> Encrypt & Upload
-                        </button>
-
-                        <div id="uploadResult" class="result-box hidden">
-                            <p>Your Access Code:</p>
-                            <div class="code-container">
-                                <span id="generatedCode">------</span>
-                                <button id="copyBtn" title="Copy Code"><i class="fas fa-copy"></i></button>
+                            <div class="drop-zone mb-3" id="drop-zone">
+                                <span class="drop-zone__prompt">Drag & Drop file here or <br><b>Click to
+                                        Upload</b></span>
+                                <input type="file" name="file" class="drop-zone__input" id="fileInput">
                             </div>
-                            <small>Share this code securely. It is the only key to your file.</small>
-                            <div id="emailSentMsg" class="hidden" style="margin-top:10px; color: var(--success-color);">
-                                <i class="fas fa-check-circle"></i> Access code sent to email!
+                            <div id="file-info"
+                                class="hidden d-flex justify-content-between align-items-center mb-3 p-3 rounded bg-white bg-opacity-10">
+                                <span id="file-name"></span>
+                                <i class="fas fa-times-circle text-danger cursor-pointer" id="clearFile"></i>
                             </div>
-                            <div id="waShareContainer" class="hidden" style="margin-top:15px;">
-                                <a id="waShareBtn" href="#" target="_blank" class="btn"
-                                    style="background: #25D366; color: white; width: 100%; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px;">
-                                    <i class="fab fa-whatsapp"></i> Share via WhatsApp
-                                </a>
+
+                            <div class="mb-3 text-start">
+                                <label for="emailInput" class="form-label text-white">
+                                    <i class="fas fa-envelope"></i> Recipient Email (Optional):
+                                </label>
+                                <input type="email" id="emailInput" placeholder="recipient@example.com"
+                                    class="form-control bg-dark border-secondary text-white py-2"
+                                    style="background: rgba(0, 0, 0, 0.2) !important;">
+                            </div>
+
+                            <div class="mb-4 text-start">
+                                <label for="whatsappInput" class="form-label text-white">
+                                    <i class="fab fa-whatsapp"></i> WhatsApp Number (Optional):
+                                </label>
+                                <input type="tel" id="whatsappInput" placeholder="+1234567890"
+                                    class="form-control bg-dark border-secondary text-white py-2"
+                                    style="background: rgba(0, 0, 0, 0.2) !important;">
+                            </div>
+
+                            <button id="uploadBtn" class="btn primary-btn w-100 py-3" disabled>
+                                <i class="fas fa-upload"></i> Encrypt & Upload
+                            </button>
+
+                            <div id="uploadResult" class="result-box hidden mt-4">
+                                <p>Your Access Code:</p>
+                                <div class="code-container d-flex justify-content-center align-items-center gap-3 my-3">
+                                    <span id="generatedCode"
+                                        class="h2 mb-0 p-3 rounded bg-dark border border-secondary text-info font-monospace">------</span>
+                                    <button id="copyBtn" title="Copy Code" class="btn btn-outline-light border-0 p-2"><i
+                                            class="fas fa-copy fa-lg"></i></button>
+                                </div>
+                                <!-- Expiry & Encryption Badge -->
+                                <div id="expiryInfo" class="hidden mt-2 mb-2 text-center small"
+                                    style="color: rgba(255,255,255,0.75); background: rgba(0,229,255,0.07); border: 1px solid rgba(0,229,255,0.25); border-radius: 8px; padding: 8px 14px;">
+                                </div>
+                                <small class="text-muted">Share this code securely. It is the only key to your
+                                    file.</small>
+                                <div id="emailSentMsg" class="hidden mt-2 text-success">
+                                    <i class="fas fa-check-circle"></i> Access code sent to email!
+                                </div>
+                                <div id="waShareContainer" class="hidden mt-3">
+                                    <a id="waShareBtn" href="#" target="_blank"
+                                        class="btn w-100 d-flex align-items-center justify-content-center gap-2 text-white"
+                                        style="background: #25D366;">
+                                        <i class="fab fa-whatsapp"></i> Share via WhatsApp
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -104,13 +132,16 @@
             </div>
         </main>
 
-        <footer>
+        <footer class="text-center mt-5 text-muted small">
             <p>&copy; 2024 SafeShare. Files are stored temporarily.</p>
-            <p style="margin-top: 5px; font-size: 0.8rem; opacity: 0.8;">Developer: <span
-                    style="color: var(--secondary-color); font-weight: 600;">Prakashkumar J</span> | Contributor: <span
-                    style="color: var(--secondary-color); font-weight: 600;">Santhosh Kumar</span></p>
+            <p class="mt-1 opacity-75">Developer: <span class="fw-bold"
+                    style="color: var(--secondary-color);">Prakashkumar J</span> | Contributor: <span class="fw-bold"
+                    style="color: var(--secondary-color);">Santhosh Kumar</span></p>
         </footer>
     </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="/js/script.js"></script>
 </body>
 

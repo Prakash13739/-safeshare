@@ -72,7 +72,13 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!selectedFile) return;
 
             uploadBtn.disabled = true;
-            uploadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Encrypting...';
+
+            const isImage = selectedFile.type.startsWith('image/');
+            if (isImage) {
+                uploadBtn.innerHTML = '<i class="fas fa-shield-alt fa-spin"></i> Checking Security...';
+            } else {
+                uploadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Encrypting...';
+            }
 
             const emailInput = document.getElementById('emailInput') ? document.getElementById('emailInput').value : '';
             const whatsappInput = document.getElementById('whatsappInput') ? document.getElementById('whatsappInput').value : '';
@@ -92,12 +98,22 @@ document.addEventListener('DOMContentLoaded', () => {
                     body: formData
                 });
 
-                if (!response.ok) throw new Error('Upload failed');
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.error || 'Upload failed');
+                }
 
                 const data = await response.json();
                 const code = data.code;
                 if (generatedCodeDisplay) generatedCodeDisplay.textContent = code;
                 if (uploadResult) uploadResult.classList.remove('hidden');
+
+                // Show encryption & expiry info
+                const expiryInfo = document.getElementById('expiryInfo');
+                if (expiryInfo && data.expiresAt) {
+                    expiryInfo.innerHTML = `<i class="fas fa-clock"></i> Expires: <strong>${data.expiresAt}</strong> &nbsp;|&nbsp; <i class="fas fa-lock"></i> <span style="color:#00e5ff">${data.encryption || 'AES-256-GCM'}</span>`;
+                    expiryInfo.classList.remove('hidden');
+                }
 
                 // Show email sent confirmation
                 const emailSentMsg = document.getElementById('emailSentMsg');
@@ -207,7 +223,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 downloadBtn.disabled = false;
             }
         });
-        
+
         // --- Magic Link Logic (Auto-fill from URL) ---
         const urlParams = new URLSearchParams(window.location.search);
         const urlCode = urlParams.get('code');

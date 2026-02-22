@@ -5,6 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SafeShare - Receive File</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts: Outfit -->
@@ -13,62 +15,77 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/style.css">
     <style>
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-color);
+        }
+
         .receive-container {
             max-width: 600px;
+            width: 100%;
             margin: 0 auto;
+        }
+
+        a {
+            text-decoration: none;
         }
     </style>
 </head>
 
 <body>
-    <div class="app-container">
-        <header>
-            <div class="logo">
+    <div class="container app-container">
+        <header class="text-center mb-5">
+            <div class="logo mt-5">
                 <i class="fas fa-shield-alt"></i> SafeShare
             </div>
             <p>Secure, Encrypted, & Anonymous File Sharing</p>
             <br>
-            <nav style="display: flex; justify-content: center; gap: 10px;">
-                <a href="index.html" class="btn secondary-btn"
-                    style="width: auto; padding: 10px 20px; font-size: 0.9rem;">
+            <nav class="d-flex justify-content-center gap-2">
+                <a href="index.html" class="btn secondary-btn px-4 w-auto" style="font-size: 0.9rem;">
                     <i class="fas fa-home"></i> Home
                 </a>
             </nav>
         </header>
 
         <main>
-            <div class="receive-container">
-                <!-- Receive Section -->
-                <div class="card receive-card">
-                    <div class="card-header">
-                        <i class="fas fa-download"></i>
-                        <h2>Receive File</h2>
-                    </div>
-                    <div class="card-body">
-                        <p>Enter the 6-digit access code to retrieve and decrypt a file.</p>
-
-                        <div class="input-group">
-                            <input type="text" id="codeInput" placeholder="------" maxlength="6" autocomplete="off">
-                            <label for="codeInput">Access Code</label>
+            <div class="row justify-content-center w-100">
+                <div class="col-md-8 col-lg-6">
+                    <!-- Receive Section -->
+                    <div class="card receive-card">
+                        <div class="card-header text-center">
+                            <i class="fas fa-download"></i>
+                            <h2 class="mt-2">Receive File</h2>
                         </div>
+                        <div class="card-body">
+                            <p class="text-center text-muted-custom mb-4">Enter the 6-digit access code to retrieve and
+                                decrypt a file.</p>
 
-                        <button id="downloadBtn" class="btn secondary-btn" disabled>
-                            <i class="fas fa-unlock"></i> Decrypt & Download
-                        </button>
+                            <div class="input-group mb-4 position-relative">
+                                <input type="text" id="codeInput" placeholder="------" maxlength="6" autocomplete="off">
+                                <label for="codeInput">Access Code</label>
+                            </div>
 
-                        <div id="downloadMessage" class="message-box hidden"></div>
+                            <button id="downloadBtn" class="btn secondary-btn w-100 py-3" disabled>
+                                <i class="fas fa-unlock"></i> Decrypt & Download
+                            </button>
+
+                            <div id="downloadMessage" class="message-box hidden mt-3"></div>
+                        </div>
                     </div>
                 </div>
             </div>
         </main>
 
-        <footer>
+        <footer class="text-center mt-5 text-muted small">
             <p>&copy; 2024 SafeShare. Files are stored temporarily.</p>
-            <p style="margin-top: 5px; font-size: 0.8rem; opacity: 0.8;">Developer: <span
-                    style="color: var(--secondary-color); font-weight: 600;">Prakashkumar J</span> | Contributor: <span
-                    style="color: var(--secondary-color); font-weight: 600;">Santhosh Kumar</span></p>
+            <p class="mt-1 opacity-75">Developer: <span class="fw-bold"
+                    style="color: var(--secondary-color);">Prakashkumar J</span> | Contributor: <span class="fw-bold"
+                    style="color: var(--secondary-color);">Santhosh Kumar</span></p>
         </footer>
     </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="/js/script.js"></script>
 </body>
 

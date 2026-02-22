@@ -5,6 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SafeShare - Secure File Transfer</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts: Outfit -->
@@ -13,12 +15,16 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/style.css">
     <style>
-        .home-actions {
-            display: flex;
-            gap: 30px;
-            justify-content: center;
-            margin-top: 50px;
-            flex-wrap: wrap;
+        /* Custom Overrides for Bootstrap Compatibility */
+        body {
+            /* Bootstrap sets background white, we enforce our gradient */
+            background: var(--bg-gradient);
+            color: var(--text-color);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
         }
 
         .action-card {
@@ -27,18 +33,11 @@
             border-radius: var(--border-radius);
             border: 1px solid var(--card-border);
             text-align: center;
-            width: 300px;
+            height: 100%;
+            /* Match height in grid */
             transition: all 0.3s ease;
             backdrop-filter: blur(10px);
             animation: fadeInUp 0.8s ease-out both;
-        }
-
-        .home-actions a:nth-child(1) .action-card {
-            animation-delay: 0.2s;
-        }
-
-        .home-actions a:nth-child(2) .action-card {
-            animation-delay: 0.4s;
         }
 
         .action-card:hover {
@@ -65,52 +64,57 @@
 </head>
 
 <body>
-    <div class="app-container">
-        <header>
-            <div class="logo" style="margin-top: 5vh;">
+    <div class="container app-container">
+        <header class="text-center mb-5">
+            <div class="logo mt-5">
                 <i class="fas fa-shield-alt"></i> SafeShare
             </div>
             <p>Secure, Encrypted, & Anonymous File Sharing</p>
         </header>
 
         <main>
-            <div style="text-align: center; margin-top: 40px;">
-                <h1 style="font-size: 2.5rem; margin-bottom: 20px;">Choose an Action</h1>
-                <p style="color: var(--text-muted);">Securely send files to anyone or receive files with a code.</p>
+            <div class="text-center mt-4">
+                <h1 class="display-4 fw-bold mb-4" style="font-size: 2.5rem;">Choose an Action</h1>
+                <p class="text-muted-custom mb-5">Securely send files to anyone or receive files with a code.</p>
 
-                <div class="home-actions">
+                <div class="row justify-content-center g-4">
                     <!-- Send Action -->
-                    <a href="sender.html" style="text-decoration: none;">
-                        <div class="action-card">
-                            <i class="fas fa-paper-plane action-icon send-icon"></i>
-                            <h3>Send File</h3>
-                            <p style="margin: 15px 0; color: var(--text-muted); font-size: 0.9rem;">
-                                Upload documents securely and share with a unique code.
-                            </p>
-                            <span class="btn primary-btn"
-                                style="padding: 10px 20px; font-size: 0.9rem; display: inline-block; width: auto;">
-                                Login to Send
-                            </span>
-                        </div>
-                    </a>
+                    <div class="col-md-5 col-lg-4">
+                        <a href="sender.html">
+                            <div class="action-card">
+                                <i class="fas fa-paper-plane action-icon send-icon"></i>
+                                <h3>Send File</h3>
+                                <p class="my-3 text-muted" style="font-size: 0.9rem;">
+                                    Upload documents securely and share with a unique code.
+                                </p>
+                                <span class="btn primary-btn w-auto px-4">
+                                    Login to Send
+                                </span>
+                            </div>
+                        </a>
+                    </div>
 
                     <!-- Receive Action -->
-                    <a href="receiver.html" style="text-decoration: none;">
-                        <div class="action-card">
-                            <i class="fas fa-download action-icon"></i>
-                            <h3>Receive File</h3>
-                            <p style="margin: 15px 0; color: var(--text-muted); font-size: 0.9rem;">
-                                Have a code? Enter it here to download your file.
-                            </p>
-                            <span class="btn secondary-btn"
-                                style="padding: 10px 20px; font-size: 0.9rem; display: inline-block; width: auto;">
-                                Receive Now
-                            </span>
-                        </div>
-                    </a>
+                    <div class="col-md-5 col-lg-4">
+                        <a href="receiver.html">
+                            <div class="action-card" style="animation-delay: 0.2s;">
+                                <i class="fas fa-download action-icon"></i>
+                                <h3>Receive File</h3>
+                                <p class="my-3 text-muted" style="font-size: 0.9rem;">
+                                    Have a code? Enter it here to download your file.
+                                </p>
+                                <span class="btn secondary-btn w-auto px-4">
+                                    Receive Now
+                                </span>
+                            </div>
+                        </a>
+                    </div>
                 </div>
             </div>
         </main>
+
+        <!-- Bootstrap JS -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
         <footer>
             <p>&copy; 2024 SafeShare.</p>

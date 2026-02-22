@@ -19,14 +19,17 @@ public class FileEntity {
     private String fileName;
 
     @Lob
-    @Column(columnDefinition = "BLOB", nullable = false)
+    @Column(columnDefinition = "LONGBLOB", nullable = false)
     private byte[] encryptedData;
 
     @Column(nullable = false)
     private LocalDateTime createdAt;
 
-    // Optional: add expiration time if we want to delete old files automatically
+    @Column(nullable = false)
     private LocalDateTime expiresAt;
+
+    @Column(nullable = false)
+    private int downloadCount = 0;
 
     private String recipientPhoneNumber;
 
@@ -42,8 +45,8 @@ public class FileEntity {
         this.fileName = fileName;
         this.encryptedData = encryptedData;
         this.createdAt = LocalDateTime.now();
-        // Set expiry for 24 hours by default
-        this.expiresAt = LocalDateTime.now().plusHours(24);
+        this.expiresAt = LocalDateTime.now().plusHours(24); // Auto-expire in 24 hours
+        this.downloadCount = 0;
         this.recipientPhoneNumber = recipientPhoneNumber;
     }
 
@@ -117,5 +120,17 @@ public class FileEntity {
 
     public void setWhatsappNumber(String whatsappNumber) {
         this.whatsappNumber = whatsappNumber;
+    }
+
+    public int getDownloadCount() {
+        return downloadCount;
+    }
+
+    public void setDownloadCount(int downloadCount) {
+        this.downloadCount = downloadCount;
+    }
+
+    public boolean isExpired() {
+        return LocalDateTime.now().isAfter(this.expiresAt);
     }
 }

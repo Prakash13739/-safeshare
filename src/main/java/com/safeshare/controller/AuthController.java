@@ -23,7 +23,11 @@ public class AuthController {
         try {
             userService.registerUser(username, password);
             return "redirect:/login.html?registered=true";
-        } catch (Exception e) {
+        } catch (RuntimeException e) {
+            // If user already exists, redirect to login instead of showing an error
+            if (e.getMessage() != null && e.getMessage().contains("already exists")) {
+                return "redirect:/login.html?existing=true";
+            }
             return "redirect:/register.html?error=" + e.getMessage();
         }
     }

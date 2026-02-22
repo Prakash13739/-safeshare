@@ -186,14 +186,43 @@
             color: white;
         }
 
-        /* ── SVG Illustration ── */
-        .illustration {
+        /* ── Illustration Box ── */
+        .illustration-box {
             position: relative;
             z-index: 1;
-            width: 300px;
-            height: 300px;
-            filter: drop-shadow(0 0 30px rgba(124, 58, 237, .5)) drop-shadow(0 0 60px rgba(6, 182, 212, .3));
+            width: 280px;
+            height: 280px;
+            background: rgba(255, 255, 255, .04);
+            border: 1.5px solid rgba(255, 255, 255, .12);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow:
+                0 8px 32px rgba(0, 0, 0, .4),
+                0 0 40px rgba(124, 58, 237, .15),
+                inset 0 1px 0 rgba(255, 255, 255, .08);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             animation: float 5s ease-in-out infinite;
+            overflow: hidden;
+        }
+
+        .illustration-box::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, rgba(124, 58, 237, .3), transparent 40%, transparent 60%, rgba(6, 182, 212, .3));
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        /* ── SVG Illustration ── */
+        .illustration {
+            width: 220px;
+            height: 220px;
+            filter: drop-shadow(0 0 20px rgba(124, 58, 237, .4)) drop-shadow(0 0 40px rgba(6, 182, 212, .2));
         }
 
         @keyframes float {
@@ -519,9 +548,15 @@
                 padding: 36px 24px;
             }
 
+            .illustration-box {
+                width: 180px;
+                height: 180px;
+                border-radius: 18px;
+            }
+
             .illustration {
-                width: 200px;
-                height: 200px;
+                width: 140px;
+                height: 140px;
             }
 
             .features {
@@ -549,102 +584,104 @@
                 </a>
 
                 <!-- Inline SVG Cyber-Shield Illustration -->
-                <svg class="illustration" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <radialGradient id="g1" cx="50%" cy="50%" r="50%">
-                            <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.3" />
-                            <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0" />
-                        </radialGradient>
-                        <linearGradient id="shieldGrad" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="#7c3aed" />
-                            <stop offset="100%" stop-color="#06b6d4" />
-                        </linearGradient>
-                        <linearGradient id="shieldGrad2" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="rgba(167,139,250,0.15)" />
-                            <stop offset="100%" stop-color="rgba(6,182,212,0.07)" />
-                        </linearGradient>
-                        <filter id="glow">
-                            <feGaussianBlur stdDeviation="4" result="blur" />
-                            <feComposite in="SourceGraphic" in2="blur" operator="over" />
-                        </filter>
-                    </defs>
+                <div class="illustration-box">
+                    <svg class="illustration" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <radialGradient id="g1" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.3" />
+                                <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0" />
+                            </radialGradient>
+                            <linearGradient id="shieldGrad" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#7c3aed" />
+                                <stop offset="100%" stop-color="#06b6d4" />
+                            </linearGradient>
+                            <linearGradient id="shieldGrad2" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="rgba(167,139,250,0.15)" />
+                                <stop offset="100%" stop-color="rgba(6,182,212,0.07)" />
+                            </linearGradient>
+                            <filter id="glow">
+                                <feGaussianBlur stdDeviation="4" result="blur" />
+                                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                            </filter>
+                        </defs>
 
-                    <!-- Outer glow circle -->
-                    <circle cx="150" cy="150" r="130" fill="url(#g1)" />
+                        <!-- Outer glow circle -->
+                        <circle cx="150" cy="150" r="130" fill="url(#g1)" />
 
-                    <!-- Orbit ring 1 -->
-                    <ellipse cx="150" cy="150" rx="120" ry="120" stroke="url(#shieldGrad)" stroke-width="1"
-                        stroke-dasharray="6 6" opacity="0.4">
-                        <animateTransform attributeName="transform" type="rotate" from="0 150 150" to="360 150 150"
-                            dur="20s" repeatCount="indefinite" />
-                    </ellipse>
+                        <!-- Orbit ring 1 -->
+                        <ellipse cx="150" cy="150" rx="120" ry="120" stroke="url(#shieldGrad)" stroke-width="1"
+                            stroke-dasharray="6 6" opacity="0.4">
+                            <animateTransform attributeName="transform" type="rotate" from="0 150 150" to="360 150 150"
+                                dur="20s" repeatCount="indefinite" />
+                        </ellipse>
 
-                    <!-- Orbit ring 2 -->
-                    <ellipse cx="150" cy="150" rx="100" ry="100" stroke="rgba(6,182,212,0.3)" stroke-width="0.8"
-                        stroke-dasharray="3 10" opacity="0.5">
-                        <animateTransform attributeName="transform" type="rotate" from="360 150 150" to="0 150 150"
-                            dur="14s" repeatCount="indefinite" />
-                    </ellipse>
+                        <!-- Orbit ring 2 -->
+                        <ellipse cx="150" cy="150" rx="100" ry="100" stroke="rgba(6,182,212,0.3)" stroke-width="0.8"
+                            stroke-dasharray="3 10" opacity="0.5">
+                            <animateTransform attributeName="transform" type="rotate" from="360 150 150" to="0 150 150"
+                                dur="14s" repeatCount="indefinite" />
+                        </ellipse>
 
-                    <!-- Dot on orbit 1 -->
-                    <circle cx="150" cy="30" r="5" fill="#a78bfa" filter="url(#glow)">
-                        <animateTransform attributeName="transform" type="rotate" from="0 150 150" to="360 150 150"
-                            dur="20s" repeatCount="indefinite" />
-                    </circle>
+                        <!-- Dot on orbit 1 -->
+                        <circle cx="150" cy="30" r="5" fill="#a78bfa" filter="url(#glow)">
+                            <animateTransform attributeName="transform" type="rotate" from="0 150 150" to="360 150 150"
+                                dur="20s" repeatCount="indefinite" />
+                        </circle>
 
-                    <!-- Dot on orbit 2 -->
-                    <circle cx="250" cy="150" r="4" fill="#06b6d4" filter="url(#glow)">
-                        <animateTransform attributeName="transform" type="rotate" from="90 150 150" to="-270 150 150"
-                            dur="14s" repeatCount="indefinite" />
-                    </circle>
+                        <!-- Dot on orbit 2 -->
+                        <circle cx="250" cy="150" r="4" fill="#06b6d4" filter="url(#glow)">
+                            <animateTransform attributeName="transform" type="rotate" from="90 150 150"
+                                to="-270 150 150" dur="14s" repeatCount="indefinite" />
+                        </circle>
 
-                    <!-- Main shield body -->
-                    <path d="M150 50 L220 80 L220 145 C220 188 150 230 150 230 C150 230 80 188 80 145 L80 80 Z"
-                        fill="url(#shieldGrad2)" stroke="url(#shieldGrad)" stroke-width="2.5" filter="url(#glow)" />
+                        <!-- Main shield body -->
+                        <path d="M150 50 L220 80 L220 145 C220 188 150 230 150 230 C150 230 80 188 80 145 L80 80 Z"
+                            fill="url(#shieldGrad2)" stroke="url(#shieldGrad)" stroke-width="2.5" filter="url(#glow)" />
 
-                    <!-- Shield inner glow -->
-                    <path d="M150 65 L208 90 L208 145 C208 180 150 216 150 216 C150 216 92 180 92 145 L92 90 Z"
-                        fill="none" stroke="url(#shieldGrad)" stroke-width="1" opacity="0.4" />
+                        <!-- Shield inner glow -->
+                        <path d="M150 65 L208 90 L208 145 C208 180 150 216 150 216 C150 216 92 180 92 145 L92 90 Z"
+                            fill="none" stroke="url(#shieldGrad)" stroke-width="1" opacity="0.4" />
 
-                    <!-- Lock body -->
-                    <rect x="127" y="145" width="46" height="38" rx="8" fill="url(#shieldGrad)" opacity="0.9" />
+                        <!-- Lock body -->
+                        <rect x="127" y="145" width="46" height="38" rx="8" fill="url(#shieldGrad)" opacity="0.9" />
 
-                    <!-- Lock shackle -->
-                    <path d="M136 145 L136 132 C136 120 164 120 164 132 L164 145" fill="none" stroke="url(#shieldGrad)"
-                        stroke-width="7" stroke-linecap="round" />
+                        <!-- Lock shackle -->
+                        <path d="M136 145 L136 132 C136 120 164 120 164 132 L164 145" fill="none"
+                            stroke="url(#shieldGrad)" stroke-width="7" stroke-linecap="round" />
 
-                    <!-- Lock keyhole -->
-                    <circle cx="150" cy="162" r="8" fill="rgba(15,12,40,.9)" />
-                    <rect x="147" y="162" width="6" height="10" rx="2" fill="rgba(15,12,40,.9)" />
+                        <!-- Lock keyhole -->
+                        <circle cx="150" cy="162" r="8" fill="rgba(15,12,40,.9)" />
+                        <rect x="147" y="162" width="6" height="10" rx="2" fill="rgba(15,12,40,.9)" />
 
-                    <!-- Data lines around shield -->
-                    <line x1="58" y1="110" x2="30" y2="95" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="4 3"
-                        opacity="0.5" />
-                    <line x1="55" y1="125" x2="22" y2="125" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="4 3"
-                        opacity="0.4" />
-                    <line x1="242" y1="110" x2="270" y2="95" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="4 3"
-                        opacity="0.5" />
-                    <line x1="245" y1="125" x2="278" y2="125" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="4 3"
-                        opacity="0.4" />
+                        <!-- Data lines around shield -->
+                        <line x1="58" y1="110" x2="30" y2="95" stroke="#a78bfa" stroke-width="1.5"
+                            stroke-dasharray="4 3" opacity="0.5" />
+                        <line x1="55" y1="125" x2="22" y2="125" stroke="#a78bfa" stroke-width="1.5"
+                            stroke-dasharray="4 3" opacity="0.4" />
+                        <line x1="242" y1="110" x2="270" y2="95" stroke="#06b6d4" stroke-width="1.5"
+                            stroke-dasharray="4 3" opacity="0.5" />
+                        <line x1="245" y1="125" x2="278" y2="125" stroke="#06b6d4" stroke-width="1.5"
+                            stroke-dasharray="4 3" opacity="0.4" />
 
-                    <!-- Inline check marks -->
-                    <circle cx="30" cy="95" r="6" fill="rgba(167,139,250,0.2)" stroke="#a78bfa" stroke-width="1" />
-                    <polyline points="27,95 29,97 33,93" stroke="#a78bfa" stroke-width="1.5" stroke-linecap="round"
-                        stroke-linejoin="round" fill="none" />
+                        <!-- Inline check marks -->
+                        <circle cx="30" cy="95" r="6" fill="rgba(167,139,250,0.2)" stroke="#a78bfa" stroke-width="1" />
+                        <polyline points="27,95 29,97 33,93" stroke="#a78bfa" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" fill="none" />
 
-                    <circle cx="278" cy="125" r="6" fill="rgba(6,182,212,0.2)" stroke="#06b6d4" stroke-width="1" />
-                    <polyline points="275,125 277,127 281,123" stroke="#06b6d4" stroke-width="1.5"
-                        stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                        <circle cx="278" cy="125" r="6" fill="rgba(6,182,212,0.2)" stroke="#06b6d4" stroke-width="1" />
+                        <polyline points="275,125 277,127 281,123" stroke="#06b6d4" stroke-width="1.5"
+                            stroke-linecap="round" stroke-linejoin="round" fill="none" />
 
-                    <!-- Sparkles -->
-                    <g opacity="0.7">
-                        <path d="M66 68 L68 60 L70 68 L78 70 L70 72 L68 80 L66 72 L58 70 Z" fill="#a78bfa" />
-                        <path d="M224 210 L226 204 L228 210 L234 212 L228 214 L226 220 L224 214 L218 212 Z"
-                            fill="#06b6d4" />
-                        <circle cx="110" cy="240" r="3" fill="#a78bfa" opacity="0.6" />
-                        <circle cx="190" cy="48" r="2.5" fill="#06b6d4" opacity="0.6" />
-                    </g>
-                </svg>
+                        <!-- Sparkles -->
+                        <g opacity="0.7">
+                            <path d="M66 68 L68 60 L70 68 L78 70 L70 72 L68 80 L66 72 L58 70 Z" fill="#a78bfa" />
+                            <path d="M224 210 L226 204 L228 210 L234 212 L228 214 L226 220 L224 214 L218 212 Z"
+                                fill="#06b6d4" />
+                            <circle cx="110" cy="240" r="3" fill="#a78bfa" opacity="0.6" />
+                            <circle cx="190" cy="48" r="2.5" fill="#06b6d4" opacity="0.6" />
+                        </g>
+                    </svg>
+                </div>
 
                 <!-- Feature list -->
                 <div class="features">

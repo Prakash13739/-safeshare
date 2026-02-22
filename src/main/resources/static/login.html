@@ -100,6 +100,11 @@
                                     <i class="fas fa-check-circle"></i> You have been logged out successfully.
                                 </div>
 
+                                <div id="existing-msg" class="message-box hidden p-3 rounded mb-3"
+                                    style="background: rgba(0, 206, 201, 0.1); color: var(--secondary-color); border: 1px solid rgba(0, 206, 201, 0.2);">
+                                    <i class="fas fa-user-check"></i> Account already exists! Please login below.
+                                </div>
+
                                 <div class="form-group mb-3">
                                     <label for="username"><i class="fas fa-user"></i> Username</label>
                                     <input type="text" id="username" name="username" placeholder="Enter username"
@@ -153,7 +158,11 @@
         if (urlParams.has('logout')) {
             document.getElementById('logout-msg').classList.remove('hidden');
         }
+        if (urlParams.has('existing')) {
+            document.getElementById('existing-msg').classList.remove('hidden');
+        }
     </script>
+
 </body>
 
 </html>

@@ -141,12 +141,64 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
                 uploadBtn.innerHTML = '<i class="fas fa-check"></i> Uploaded';
+
+                // --- Start Real-Time Download Counter Polling ---
+                startDownloadPolling(code);
+
             } catch (error) {
                 alert('Error sending file: ' + error.message);
                 uploadBtn.innerHTML = '<i class="fas fa-upload"></i> Encrypt & Upload';
                 uploadBtn.disabled = false;
             }
         });
+    }
+
+    // --- Real-Time Download Counter ---
+    let pollingInterval = null;
+
+    function startDownloadPolling(code) {
+        const countEl = document.getElementById('downloadCount');
+        const statusEl = document.getElementById('liveStatus');
+        if (!countEl) return;
+
+        // Clear any existing polling
+        if (pollingInterval) clearInterval(pollingInterval);
+
+        // Poll immediately, then every 5 seconds
+        fetchDownloadStats(code, countEl, statusEl);
+        pollingInterval = setInterval(() => {
+            fetchDownloadStats(code, countEl, statusEl);
+        }, 5000);
+    }
+
+    async function fetchDownloadStats(code, countEl, statusEl) {
+        try {
+            const response = await fetch(`/api/files/stats/${code}`);
+            if (response.ok) {
+                const stats = await response.json();
+                const newCount = stats.downloadCount || 0;
+                animateCounter(countEl, parseInt(countEl.textContent) || 0, newCount);
+                if (statusEl) {
+                    statusEl.innerHTML = `<span class="pulse-dot"></span> Live — ${newCount} download${newCount !== 1 ? 's' : ''}`;
+                }
+            }
+        } catch (e) {
+            console.log('Stats fetch error:', e);
+        }
+    }
+
+    function animateCounter(el, from, to) {
+        if (from === to) return;
+        const duration = 500;
+        const startTime = performance.now();
+        function update(currentTime) {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const current = Math.round(from + (to - from) * progress);
+            el.textContent = current;
+            if (progress < 1) requestAnimationFrame(update);
+        }
+        requestAnimationFrame(update);
     }
 
     // --- Copy Code Logic ---

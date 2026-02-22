@@ -87,4 +87,15 @@ public class FileController {
                     .body(Map.of("error", "Download failed: " + e.getMessage()));
         }
     }
+
+    @GetMapping("/stats/{code}")
+    public ResponseEntity<?> getFileStats(@PathVariable String code) {
+        try {
+            Map<String, Object> stats = fileService.getFileStats(code);
+            return ResponseEntity.ok(stats);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(Map.of("error", e.getMessage()));
+        }
+    }
 }

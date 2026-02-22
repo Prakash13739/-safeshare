@@ -210,6 +210,19 @@ public class FileService {
                 .orElse("unknown_file");
     }
 
+    public java.util.Map<String, Object> getFileStats(String code) {
+        FileEntity fileEntity = fileRepository.findByCode(code)
+                .orElseThrow(() -> new IllegalArgumentException("File not found for code: " + code));
+
+        java.util.Map<String, Object> stats = new java.util.HashMap<>();
+        stats.put("code", code);
+        stats.put("fileName", fileEntity.getFileName());
+        stats.put("downloadCount", fileEntity.getDownloadCount());
+        stats.put("uploadedAt", fileEntity.getCreatedAt() != null ? fileEntity.getCreatedAt().toString() : "N/A");
+        stats.put("recipientEmail", fileEntity.getRecipientEmail());
+        return stats;
+    }
+
     // =========================================================================
     // PRIVATE HELPERS
     // =========================================================================
